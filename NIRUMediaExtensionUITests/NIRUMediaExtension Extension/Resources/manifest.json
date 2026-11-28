@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "NIRU Media Bridge",
+  "version": "1.0",
+  "description": "Connects Safari media tabs automatically to NIRU Dynamic Island.",
+  "permissions": ["nativeMessaging"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://music.youtube.com/*",
+        "*://open.spotify.com/*",
+        "*://music.apple.com/*",
+        "*://soundcloud.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
